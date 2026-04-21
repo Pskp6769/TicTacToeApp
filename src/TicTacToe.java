@@ -1,4 +1,5 @@
 import java.util.Random;
+import java.util.Scanner;
 
 public class TicTacToe {
 
@@ -12,6 +13,10 @@ public class TicTacToe {
         tossAndAssignSymbols();
         displayTossResult();
         printBoard();
+
+
+        int slot = getUserInput();
+        System.out.println("You selected slot: " + slot);
     }
 
     static void initializeBoard() {
@@ -35,6 +40,13 @@ public class TicTacToe {
             humanSymbol = 'O';
             computerSymbol = 'X';
         }
+    }
+
+    static int getUserInput() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter a slot number (1-9): ");
+        int slot = sc.nextInt();
+        return slot;
     }
 
     static void displayTossResult() {
