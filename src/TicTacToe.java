@@ -1,9 +1,16 @@
+import java.util.Random;
+
 public class TicTacToe {
 
     static char[][] board = new char[3][3];
+    static boolean isHumanTurn;
+    static char humanSymbol;
+    static char computerSymbol;
 
     public static void main(String[] args) {
         initializeBoard();
+        tossAndAssignSymbols();
+        displayTossResult();
         printBoard();
     }
 
@@ -13,6 +20,33 @@ public class TicTacToe {
                 board[i][j] = '-';
             }
         }
+    }
+
+    static void tossAndAssignSymbols() {
+        Random random = new Random();
+        int toss = random.nextInt(2);
+
+        if (toss == 0) {
+            isHumanTurn = true;
+            humanSymbol = 'X';
+            computerSymbol = 'O';
+        } else {
+            isHumanTurn = false;
+            humanSymbol = 'O';
+            computerSymbol = 'X';
+        }
+    }
+
+    static void displayTossResult() {
+        System.out.println("--- Game Setup ---");
+        if (isHumanTurn) {
+            System.out.println("Toss Result: Human starts first!");
+        } else {
+            System.out.println("Toss Result: Computer starts first!");
+        }
+        System.out.println("Human Symbol: " + humanSymbol);
+        System.out.println("Computer Symbol: " + computerSymbol);
+        System.out.println("------------------");
     }
 
     static void printBoard() {
@@ -26,5 +60,4 @@ public class TicTacToe {
             System.out.println("-------------");
         }
     }
-
 }
