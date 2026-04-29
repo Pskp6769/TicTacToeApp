@@ -10,47 +10,47 @@ public class TicTacToe {
     };
 
     static boolean isHumanTurn;
+    static boolean gameOver = false;
     static char humanSymbol;
     static char computerSymbol;
 
     public static void main(String[] args) {
         tossAndAssignSymbols();
         displayTossResult();
-        printBoard();
 
-        // Human Turn
-        System.out.println("\n--- Human Turn ---");
-        int humanSlot = getUserInput();
-        int hRow = getRowFromSlot(humanSlot);
-        int hCol = getColFromSlot(humanSlot);
 
-        if (isValidMove(hRow, hCol)) {
-            placeMove(hRow, hCol, humanSymbol);
-        } else {
-            System.out.println("Invalid move!");
+        while (!gameOver) {
+            printBoard();
+
+            if (isHumanTurn) {
+                System.out.println("\n--- Human Turn ---");
+                int slot = getUserInput();
+                int row = getRowFromSlot(slot);
+                int col = getColFromSlot(slot);
+
+                if (isValidMove(row, col)) {
+                    placeMove(row, col, humanSymbol);
+                    isHumanTurn = false; // Switch Turn
+                } else {
+                    System.out.println("Invalid move! Try again.");
+                }
+            } else {
+                System.out.println("\n--- Computer Turn ---");
+                computerMove();
+                isHumanTurn = true; // Switch Turn
+            }
+
+
         }
-        printBoard();
-
-        // UC7: Computer Turn
-        System.out.println("\n--- Computer Turn ---");
-        computerMove();
-        printBoard();
     }
 
-    /**
-     * UC7: Generates random slot values until a valid move is found,
-     * then places the computer symbol on the board.
-     */
     static void computerMove() {
         Random random = new Random();
         boolean moved = false;
-
         while (!moved) {
-            // Generate slot 1-9
             int slot = random.nextInt(9) + 1;
             int row = getRowFromSlot(slot);
             int col = getColFromSlot(slot);
-
             if (isValidMove(row, col)) {
                 placeMove(row, col, computerSymbol);
                 System.out.println("Computer placed " + computerSymbol + " in slot " + slot);
@@ -87,7 +87,6 @@ public class TicTacToe {
     static void tossAndAssignSymbols() {
         Random random = new Random();
         int toss = random.nextInt(2);
-
         if (toss == 0) {
             isHumanTurn = true;
             humanSymbol = 'X';
@@ -101,13 +100,8 @@ public class TicTacToe {
 
     static void displayTossResult() {
         System.out.println("--- Game Setup ---");
-        if (isHumanTurn) {
-            System.out.println("Toss Result: Human starts first!");
-        } else {
-            System.out.println("Toss Result: Computer starts first!");
-        }
-        System.out.println("Human Symbol: " + humanSymbol);
-        System.out.println("Computer Symbol: " + computerSymbol);
+        System.out.println(isHumanTurn ? "Human starts first!" : "Computer starts first!");
+        System.out.println("Human: " + humanSymbol + " | Computer: " + computerSymbol);
         System.out.println("------------------");
     }
 
@@ -118,8 +112,7 @@ public class TicTacToe {
             for (int j = 0; j < 3; j++) {
                 System.out.print(board[i][j] + " | ");
             }
-            System.out.print("\n");
-            System.out.println("-------------");
+            System.out.println("\n-------------");
         }
     }
 }
