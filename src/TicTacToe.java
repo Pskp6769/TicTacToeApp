@@ -18,26 +18,47 @@ public class TicTacToe {
         displayTossResult();
         printBoard();
 
-        int slot = getUserInput();
-        int row = getRowFromSlot(slot);
-        int col = getColFromSlot(slot);
+        // Human Turn
+        System.out.println("\n--- Human Turn ---");
+        int humanSlot = getUserInput();
+        int hRow = getRowFromSlot(humanSlot);
+        int hCol = getColFromSlot(humanSlot);
 
-        // UC5: Validation
-        if (isValidMove(row, col)) {
-            // UC6: Place move and update state
-            placeMove(row, col, humanSymbol);
-            System.out.println("Move accepted!");
+        if (isValidMove(hRow, hCol)) {
+            placeMove(hRow, hCol, humanSymbol);
         } else {
-            System.out.println("Invalid move! Cell is occupied or out of bounds.");
+            System.out.println("Invalid move!");
         }
+        printBoard();
 
+        // UC7: Computer Turn
+        System.out.println("\n--- Computer Turn ---");
+        computerMove();
         printBoard();
     }
 
     /**
-     * UC6: Updates the board by placing the given symbol at
-     * the specified row and column.
+     * UC7: Generates random slot values until a valid move is found,
+     * then places the computer symbol on the board.
      */
+    static void computerMove() {
+        Random random = new Random();
+        boolean moved = false;
+
+        while (!moved) {
+            // Generate slot 1-9
+            int slot = random.nextInt(9) + 1;
+            int row = getRowFromSlot(slot);
+            int col = getColFromSlot(slot);
+
+            if (isValidMove(row, col)) {
+                placeMove(row, col, computerSymbol);
+                System.out.println("Computer placed " + computerSymbol + " in slot " + slot);
+                moved = true;
+            }
+        }
+    }
+
     static void placeMove(int row, int col, char symbol) {
         board[row][col] = symbol;
     }
@@ -101,4 +122,4 @@ public class TicTacToe {
             System.out.println("-------------");
         }
     }
-}4
+}
