@@ -18,30 +18,58 @@ public class TicTacToe {
         tossAndAssignSymbols();
         displayTossResult();
 
-
         while (!gameOver) {
             printBoard();
+            char currentSymbol = isHumanTurn ? humanSymbol : computerSymbol;
 
             if (isHumanTurn) {
-                System.out.println("\n--- Human Turn ---");
+                System.out.println("\n--- Human Turn (" + humanSymbol + ") ---");
                 int slot = getUserInput();
                 int row = getRowFromSlot(slot);
                 int col = getColFromSlot(slot);
 
                 if (isValidMove(row, col)) {
                     placeMove(row, col, humanSymbol);
-                    isHumanTurn = false; // Switch Turn
+                    if (hasWon(humanSymbol)) {
+                        printBoard();
+                        System.out.println("Congratulations! You won!");
+                        gameOver = true;
+                    }
+                    isHumanTurn = false;
                 } else {
                     System.out.println("Invalid move! Try again.");
                 }
             } else {
-                System.out.println("\n--- Computer Turn ---");
+                System.out.println("\n--- Computer Turn (" + computerSymbol + ") ---");
                 computerMove();
-                isHumanTurn = true; // Switch Turn
+                if (hasWon(computerSymbol)) {
+                    printBoard();
+                    System.out.println("Computer wins! Better luck next time.");
+                    gameOver = true;
+                }
+                isHumanTurn = true;
             }
-
-
         }
+    }
+
+    /**
+     * UC9: Checks all possible winning patterns for the given symbol.
+     * Returns true if a win is detected.
+     */
+    static boolean hasWon(char symbol) {
+        // Check Rows and Columns
+        for (int i = 0; i < 3; i++) {
+            if ((board[i][0] == symbol && board[i][1] == symbol && board[i][2] == symbol) ||
+                    (board[0][i] == symbol && board[1][i] == symbol && board[2][i] == symbol)) {
+                return true;
+            }
+        }
+        // Check Diagonals
+        if ((board[0][0] == symbol && board[1][1] == symbol && board[2][2] == symbol) ||
+                (board[0][2] == symbol && board[1][1] == symbol && board[2][0] == symbol)) {
+            return true;
+        }
+        return false;
     }
 
     static void computerMove() {
@@ -53,7 +81,7 @@ public class TicTacToe {
             int col = getColFromSlot(slot);
             if (isValidMove(row, col)) {
                 placeMove(row, col, computerSymbol);
-                System.out.println("Computer placed " + computerSymbol + " in slot " + slot);
+                System.out.println("Computer placed at slot " + slot);
                 moved = true;
             }
         }
@@ -72,37 +100,24 @@ public class TicTacToe {
 
     static int getUserInput() {
         Scanner sc = new Scanner(System.in);
-        System.out.print("Enter a slot number (1-9): ");
+        System.out.print("Enter slot (1-9): ");
         return sc.nextInt();
     }
 
-    static int getRowFromSlot(int slot) {
-        return (slot - 1) / 3;
-    }
-
-    static int getColFromSlot(int slot) {
-        return (slot - 1) % 3;
-    }
+    static int getRowFromSlot(int slot) { return (slot - 1) / 3; }
+    static int getColFromSlot(int slot) { return (slot - 1) % 3; }
 
     static void tossAndAssignSymbols() {
         Random random = new Random();
-        int toss = random.nextInt(2);
-        if (toss == 0) {
-            isHumanTurn = true;
-            humanSymbol = 'X';
-            computerSymbol = 'O';
-        } else {
-            isHumanTurn = false;
-            humanSymbol = 'O';
-            computerSymbol = 'X';
-        }
+        isHumanTurn = random.nextBoolean();
+        humanSymbol = isHumanTurn ? 'X' : 'O';
+        computerSymbol = isHumanTurn ? 'O' : 'X';
     }
 
     static void displayTossResult() {
         System.out.println("--- Game Setup ---");
         System.out.println(isHumanTurn ? "Human starts first!" : "Computer starts first!");
         System.out.println("Human: " + humanSymbol + " | Computer: " + computerSymbol);
-        System.out.println("------------------");
     }
 
     static void printBoard() {
