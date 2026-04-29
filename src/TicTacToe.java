@@ -3,35 +3,64 @@ import java.util.Scanner;
 
 public class TicTacToe {
 
-    static char[][] board = new char[3][3];
+    static char[][] board = {
+            {'-', '-', '-'},
+            {'-', '-', '-'},
+            {'-', '-', '-'}
+    };
+
     static boolean isHumanTurn;
     static char humanSymbol;
     static char computerSymbol;
 
     public static void main(String[] args) {
-        initializeBoard();
         tossAndAssignSymbols();
         displayTossResult();
         printBoard();
 
         int slot = getUserInput();
-
         int row = getRowFromSlot(slot);
         int col = getColFromSlot(slot);
 
-        System.out.println("Row: " + row);
-        System.out.println("Column: " + col);
+        // UC5: Validation
+        if (isValidMove(row, col)) {
+            // UC6: Place move and update state
+            placeMove(row, col, humanSymbol);
+            System.out.println("Move accepted!");
+        } else {
+            System.out.println("Invalid move! Cell is occupied or out of bounds.");
+        }
 
-        board[row][col] = humanSymbol;
         printBoard();
     }
 
-    static void initializeBoard() {
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                board[i][j] = '-';
-            }
+    /**
+     * UC6: Updates the board by placing the given symbol at
+     * the specified row and column.
+     */
+    static void placeMove(int row, int col, char symbol) {
+        board[row][col] = symbol;
+    }
+
+    static boolean isValidMove(int row, int col) {
+        if (row >= 0 && row < 3 && col >= 0 && col < 3) {
+            return board[row][col] == '-';
         }
+        return false;
+    }
+
+    static int getUserInput() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter a slot number (1-9): ");
+        return sc.nextInt();
+    }
+
+    static int getRowFromSlot(int slot) {
+        return (slot - 1) / 3;
+    }
+
+    static int getColFromSlot(int slot) {
+        return (slot - 1) % 3;
     }
 
     static void tossAndAssignSymbols() {
@@ -47,20 +76,6 @@ public class TicTacToe {
             humanSymbol = 'O';
             computerSymbol = 'X';
         }
-    }
-
-    static int getUserInput() {
-        Scanner sc = new Scanner(System.in);
-        System.out.print("Enter a slot number (1-9): ");
-        return sc.nextInt();
-    }
-
-    static int getRowFromSlot(int slot) {
-        return (slot - 1) / 3;
-    }
-
-    static int getColFromSlot(int slot) {
-        return (slot - 1) % 3;
     }
 
     static void displayTossResult() {
@@ -86,4 +101,4 @@ public class TicTacToe {
             System.out.println("-------------");
         }
     }
-}
+}4
