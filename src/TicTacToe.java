@@ -20,7 +20,6 @@ public class TicTacToe {
 
         while (!gameOver) {
             printBoard();
-            char currentSymbol = isHumanTurn ? humanSymbol : computerSymbol;
 
             if (isHumanTurn) {
                 System.out.println("\n--- Human Turn (" + humanSymbol + ") ---");
@@ -34,6 +33,10 @@ public class TicTacToe {
                         printBoard();
                         System.out.println("Congratulations! You won!");
                         gameOver = true;
+                    } else if (isDraw()) {
+                        printBoard();
+                        System.out.println("It's a draw!");
+                        gameOver = true;
                     }
                     isHumanTurn = false;
                 } else {
@@ -46,6 +49,10 @@ public class TicTacToe {
                     printBoard();
                     System.out.println("Computer wins! Better luck next time.");
                     gameOver = true;
+                } else if (isDraw()) {
+                    printBoard();
+                    System.out.println("It's a draw!");
+                    gameOver = true;
                 }
                 isHumanTurn = true;
             }
@@ -53,18 +60,27 @@ public class TicTacToe {
     }
 
     /**
-     * UC9: Checks all possible winning patterns for the given symbol.
-     * Returns true if a win is detected.
+     * UC10: Traverses the board to check for any remaining empty cells.
+     * Output: true if draw (no empty cells), false otherwise.
      */
+    static boolean isDraw() {
+        for (int r = 0; r < 3; r++) {
+            for (int c = 0; c < 3; c++) {
+                if (board[r][c] == '-') {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
     static boolean hasWon(char symbol) {
-        // Check Rows and Columns
         for (int i = 0; i < 3; i++) {
             if ((board[i][0] == symbol && board[i][1] == symbol && board[i][2] == symbol) ||
                     (board[0][i] == symbol && board[1][i] == symbol && board[2][i] == symbol)) {
                 return true;
             }
         }
-        // Check Diagonals
         if ((board[0][0] == symbol && board[1][1] == symbol && board[2][2] == symbol) ||
                 (board[0][2] == symbol && board[1][1] == symbol && board[2][0] == symbol)) {
             return true;
